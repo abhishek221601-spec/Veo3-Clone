@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free AI Video Generator: Text to Video AI Online | Veo3 AI</title>
+    <meta name="description" content="Generate stunning AI videos from text prompts. Free text to video AI generator powered by Sora 2, Veo3, and Seedance models.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14' fill='url(%23g)'/%3E%3Cpath d='M10 10 L22 16 L10 22Z' fill='white'/%3E%3C/svg%3E">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-left">
+            <div class="logo" id="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
+                            <stop offset="0%" stop-color="#7c3aed"/>
+                            <stop offset="100%" stop-color="#a855f7"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="16" cy="16" r="14" fill="url(#logoGrad)"/>
+                    <path d="M12 10 L23 16 L12 22Z" fill="white"/>
+                </svg>
+                <span class="logo-text">Veo3</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="lang-selector" id="lang-selector">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+                <span>English</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 9l6 6 6-6"/>
+                </svg>
+            </div>
+            <button class="btn-login" id="btn-login">Login</button>
+            <button class="btn-start" id="btn-start">Start for Free</button>
+        </div>
+    </header>
+
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-nav">
+                <a href="#" class="nav-item" id="nav-image-to-video">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <path d="M21 15l-5-5L5 21"/>
+                    </svg>
+                    <span>Image to Video</span>
+                </a>
+                <a href="#" class="nav-item active" id="nav-text-to-video">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M4 7V4h16v3M9 20h6M12 4v16"/>
+                    </svg>
+                    <span>Text to Video</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-ref-to-video">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <polygon points="5,3 19,12 5,21"/>
+                    </svg>
+                    <span>Reference to Video</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-divider"></div>
+            
+            <div class="sidebar-nav">
+                <a href="#" class="nav-item" id="nav-text-to-image">
+                    <span class="emoji-icon">🍌</span>
+                    <span>Text to Image</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-image-to-image">
+                    <span class="emoji-icon">🍌</span>
+                    <span>Image to Image</span>
+                </a>
+            </div>
+
+            <button class="sidebar-toggle" id="sidebar-toggle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </button>
+            
+            <div class="sidebar-divider"></div>
+            
+            <div class="sidebar-nav">
+                <a href="#" class="nav-item" id="nav-video-effects">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                    </svg>
+                    <span>Video Effects</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-ai-shorts">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="2" y="2" width="20" height="20" rx="2"/>
+                        <path d="M7 2v20M17 2v20M2 12h20"/>
+                    </svg>
+                    <span>AI Shorts</span>
+                    <span class="badge-beta">Beta</span>
+                </a>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="community-section">
+                    <p class="community-title">Community & Rewards</p>
+                    <a href="#" class="community-link" id="link-telegram-channel">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>
+                        </svg>
+                        <span>Telegram Channel</span>
+                    </a>
+                    <a href="#" class="community-link" id="link-telegram-group">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        <span>Telegram Group</span>
+                    </a>
+                    <a href="#" class="community-link" id="link-earn-credits">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <path d="M12 8v8M8 12h8"/>
+                        </svg>
+                        <span>Earn Credits</span>
+                    </a>
+                </div>
+                <button class="btn-upgrade" id="btn-upgrade">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                    <span>Upgrade Now</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content" id="main-content">
+            <!-- Tool Section -->
+            <section class="tool-section" id="tool-section">
+                <div class="tool-panel" id="tool-panel">
+                    <h1 class="tool-title">Text to Video</h1>
+                    
+                    <div class="prompt-section">
+                        <div class="prompt-header">
+                            <h2 class="prompt-label">Prompt</h2>
+                            <label class="toggle-label" id="prompt-enhancement-toggle">
+                                <span>Prompt Enhancement</span>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="prompt-enhancement">
+                                    <span class="toggle-slider"></span>
+                                </div>
+                            </label>
+                        </div>
+                        <textarea class="prompt-input" id="prompt-input" placeholder="Describe the video you want to create, e.g., A cat playing in a sunny garden with natural lighting and fresh atmosphere..."></textarea>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3 class="settings-title">Settings</h3>
+                        
+                        <div class="setting-group">
+                            <label class="setting-label">Model</label>
+                            <div class="model-selector" id="model-selector">
+                                <div class="model-selected">
+                                    <div class="model-icon">
+                                        <svg width="20" height="20" viewBox="0 0 24 24">
+                                            <defs>
+                                                <linearGradient id="seedGrad" x1="0" y1="0" x2="24" y2="24">
+                                                    <stop offset="0%" stop-color="#a855f7"/>
+                                                    <stop offset="50%" stop-color="#06b6d4"/>
+                                                    <stop offset="100%" stop-color="#a855f7"/>
+                                                </linearGradient>
+                                            </defs>
+                                            <circle cx="12" cy="12" r="10" fill="url(#seedGrad)"/>
+                                        </svg>
+                                    </div>
+                                    <span>LTX-2.3 (Free)</span>
+                                    <svg class="dropdown-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M6 9l6 6 6-6"/>
+                                    </svg>
+                                </div>
+                                <div class="model-dropdown" id="model-dropdown">
+                                    <div class="model-option selected" data-model="ltx-2" data-label="LTX-2.3 (Free)" data-free="true">
+                                        <span class="model-dot" style="background: linear-gradient(135deg, #10b981, #059669)"></span>
+                                        <div class="model-option-info">
+                                            <span>LTX-2.3</span>
+                                            <span class="model-tag free">FREE</span>
+                                        </div>
+                                    </div>
+                                    <div class="model-option" data-model="nova-reel" data-label="Nova Reel (Free)" data-free="true">
+                                        <span class="model-dot" style="background: linear-gradient(135deg, #f59e0b, #d97706)"></span>
+                                        <div class="model-option-info">
+                                            <span>Amazon Nova Reel</span>
+                                            <span class="model-tag free">FREE</span>
+                                        </div>
+                                    </div>
+                                    <div class="model-option" data-model="wan-fast" data-label="Wan 2.2 Fast" data-free="false">
+                                        <span class="model-dot" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8)"></span>
+                                        <div class="model-option-info">
+                                            <span>Wan 2.2 Fast</span>
+                                            <span class="model-tag paid">KEY</span>
+                                        </div>
+                                    </div>
+                                    <div class="model-option" data-model="wan" data-label="Wan 2.6 HD" data-free="false">
+                                        <span class="model-dot" style="background: linear-gradient(135deg, #6366f1, #4f46e5)"></span>
+                                        <div class="model-option-info">
+                                            <span>Wan 2.6 HD</span>
+                                            <span class="model-tag paid">KEY</span>
+                                        </div>
+                                    </div>
+                                    <div class="model-option" data-model="seedance" data-label="Seedance Lite" data-free="false">
+                                        <span class="model-dot" style="background: linear-gradient(135deg, #a855f7, #06b6d4)"></span>
+                                        <div class="model-option-info">
+                                            <span>Seedance Lite</span>
+                                            <span class="model-tag paid">KEY</span>
+                                        </div>
+                                    </div>
+                                    <div class="model-option" data-model="veo" data-label="Veo 3.1 Fast" data-free="false">
+                                        <span class="model-dot" style="background: linear-gradient(135deg, #ef4444, #dc2626)"></span>
+                                        <div class="model-option-info">
+                                            <span>Veo 3.1 Fast</span>
+                                            <span class="model-tag paid">KEY</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <label class="setting-label">Ratio</label>
+                            <div class="ratio-options" id="ratio-options">
+                                <label class="ratio-option">
+                                    <input type="radio" name="ratio" value="16:9" checked>
+                                    <span class="ratio-dot"></span>
+                                    <span>16:9</span>
+                                </label>
+                                <label class="ratio-option">
+                                    <input type="radio" name="ratio" value="9:16">
+                                    <span class="ratio-dot"></span>
+                                    <span>9:16</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <label class="setting-label">Duration</label>
+                            <div class="duration-options" id="duration-options">
+                                <button class="duration-btn active" data-duration="5">5s</button>
+                                <button class="duration-btn" data-duration="10">10s</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <label class="setting-label">API Key <span class="optional-tag">(optional — needed for paid models)</span></label>
+                            <div class="api-key-input-wrap">
+                                <input type="password" id="api-key-input" class="api-key-input" placeholder="pk_... or sk_... from enter.pollinations.ai">
+                                <button class="btn-toggle-key" id="btn-toggle-key" title="Show/Hide key">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <p class="api-key-hint">Free models work without a key! Get a free key at <a href="https://enter.pollinations.ai" target="_blank">enter.pollinations.ai</a></p>
+                        </div>
+                    </div>
+
+                    <button class="btn-generate" id="btn-generate">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="5,3 19,12 5,21"/>
+                        </svg>
+                        <span>Generate Video</span>
+                    </button>
+                </div>
+
+                <div class="examples-panel" id="examples-panel">
+                    <div class="examples-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6L5.7 21 8 14l-6-4.6h7.6z"/>
+                        </svg>
+                        <h2>Explore Examples</h2>
+                    </div>
+                    <div class="examples-grid" id="examples-grid">
+                        <div class="example-card" data-prompt="A massive whale breaching out of turquoise ocean waves seen through a stone arch made of colorful smooth pebbles">
+                            <img src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?w=600&h=400&fit=crop" alt="Whale Ocean Scene" loading="lazy">
+                            <div class="example-overlay">
+                                <span class="example-prompt-tag">Prompt</span>
+                            </div>
+                        </div>
+                        <div class="example-card" data-prompt="An anime-style rose blooms before a rope bridge, with petals dancing in the air and mountains in background">
+                            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&h=400&fit=crop" alt="Anime Bridge Scene" loading="lazy">
+                            <div class="example-overlay">
+                                <span class="example-prompt-tag">Prompt</span>
+                            </div>
+                        </div>
+                        <div class="example-card" data-prompt="A futuristic city at sunset with flying cars and neon lights reflecting on wet streets">
+                            <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=600&h=400&fit=crop" alt="Futuristic City" loading="lazy">
+                            <div class="example-overlay">
+                                <span class="example-prompt-tag">Prompt</span>
+                            </div>
+                        </div>
+                        <div class="example-card" data-prompt="A golden retriever puppy running through a field of sunflowers on a warm summer day">
+                            <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&h=400&fit=crop" alt="Dog in Sunflowers" loading="lazy">
+                            <div class="example-overlay">
+                                <span class="example-prompt-tag">Prompt</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Generation Result (hidden by default) -->
+            <section class="generation-result" id="generation-result" style="display: none;">
+                <div class="result-container">
+                    <div class="result-header">
+                        <h2>Your Generated Video</h2>
+                        <button class="btn-close-result" id="btn-close-result">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 6L6 18M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="result-video-container">
+                        <div class="loading-animation" id="loading-animation">
+                            <div class="loading-ring">
+                                <div></div><div></div><div></div><div></div>
+                            </div>
+                            <p class="loading-text" id="loading-text">Connecting to AI Model...</p>
+                            <p class="loading-subtext" id="loading-subtext">Video generation can take 1-3 minutes depending on the model</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill"></div>
+                            </div>
+                            <p class="loading-model-info" id="loading-model-info"></p>
+                        </div>
+                        <!-- Error display -->
+                        <div class="error-display" id="error-display" style="display: none;">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M15 9l-6 6M9 9l6 6"/>
+                            </svg>
+                            <h3>Generation Failed</h3>
+                            <p id="error-message">Something went wrong. Please try again.</p>
+                            <button class="btn-retry" id="btn-retry">Try Again</button>
+                        </div>
+                        <!-- Real Video Player -->
+                        <div class="result-video" id="result-video" style="display: none;">
+                            <video id="result-video-player" controls autoplay loop playsinline>
+                                Your browser does not support video.
+                            </video>
+                        </div>
+                        <!-- AI Image fallback -->
+                        <div class="result-image" id="result-image" style="display: none;">
+                            <img id="result-image-display" alt="AI Generated Image">
+                            <div class="image-badge">AI Generated Preview Image</div>
+                        </div>
+                    </div>
+                    <div class="result-actions">
+                        <button class="btn-action" id="btn-download">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                            </svg>
+                            <span>Download</span>
+                        </button>
+                        <button class="btn-action" id="btn-new-generation">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 5v14M5 12h14"/>
+                            </svg>
+                            <span>New Video</span>
+                        </button>
+                    </div>
+                    <div class="result-prompt-display" id="result-prompt-display"></div>
+                </div>
+            </section>
+
+            <!-- All-in-One Section -->
+            <section class="allinone-section" id="allinone-section">
+                <h2 class="section-title">All-in-One AI Text to Video Generator</h2>
+                <p class="section-subtitle">Veo3 AI is the ultimate, all-in-one AI text to video generator. We offer access to industry-leading video models including Sora 2, Veo3, and Seedance, all in one single place. Try them seamlessly and create stunning visuals without juggling multiple platforms!</p>
+                
+                <div class="model-logos">
+                    <div class="model-logo-card" id="model-sora">
+                        <div class="model-logo-icon sora-icon">
+                            <svg width="48" height="48" viewBox="0 0 48 48">
+                                <circle cx="24" cy="24" r="20" fill="#1a1a2e"/>
+                                <circle cx="18" cy="20" r="6" fill="#87ceeb" opacity="0.8"/>
+                                <circle cx="30" cy="20" r="6" fill="#87ceeb" opacity="0.8"/>
+                                <path d="M16 30 Q24 36 32 30" stroke="#87ceeb" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                        <span>Sora 2</span>
+                    </div>
+                    <div class="model-logo-card" id="model-veo3">
+                        <div class="model-logo-icon veo-icon">
+                            <svg width="48" height="48" viewBox="0 0 48 48">
+                                <circle cx="24" cy="24" r="20" fill="#1a1a2e"/>
+                                <path d="M14 18 Q24 8 34 18 Q34 32 24 38 Q14 32 14 18Z" fill="none" stroke="#4f8ffc" stroke-width="3"/>
+                            </svg>
+                        </div>
+                        <span>Veo 3</span>
+                    </div>
+                    <div class="model-logo-card" id="model-seedance">
+                        <div class="model-logo-icon seedance-icon">
+                            <svg width="48" height="48" viewBox="0 0 48 48">
+                                <circle cx="24" cy="24" r="20" fill="#1a1a2e"/>
+                                <circle cx="20" cy="22" r="8" fill="none" stroke="#a855f7" stroke-width="2.5"/>
+                                <circle cx="28" cy="26" r="8" fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+                            </svg>
+                        </div>
+                        <span>Seedance</span>
+                    </div>
+                    <div class="model-logo-card more-models" id="model-more">
+                        <div class="model-logo-icon">
+                            <svg width="48" height="48" viewBox="0 0 48 48">
+                                <rect x="4" y="4" width="40" height="40" rx="10" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="4 4"/>
+                                <path d="M18 24h12M24 18v12" stroke="#666" stroke-width="2.5"/>
+                            </svg>
+                        </div>
+                        <span>More Models</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Visualize Section with Carousel -->
+            <section class="visualize-section" id="visualize-section">
+                <h2 class="section-title gradient-title">Visualize Any Text with Our AI Video Generator</h2>
+                <p class="section-subtitle">Bring any text to life with our AI video generator! Create engaging videos of any style with just a simple text prompt. Describe your ideas with a few words, and our video AI can visualize it creatively.</p>
+                
+                <div class="video-carousel" id="video-carousel">
+                    <button class="carousel-btn prev" id="carousel-prev">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M15 18l-6-6 6-6"/>
+                        </svg>
+                    </button>
+                    <div class="carousel-track" id="carousel-track">
+                        <div class="carousel-item">
+                            <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=400&h=500&fit=crop" alt="Fantasy elf portrait">
+                            <div class="carousel-caption">Prompt: A fantasy elf with blue skin in a mystical forest...</div>
+                        </div>
+                        <div class="carousel-item active">
+                            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&h=500&fit=crop" alt="Anime rope bridge scene">
+                            <div class="carousel-caption">Prompt: An anime-style rose blooms before a rope bridge, with petals dancing in the air.</div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=500&fit=crop" alt="Mountain sunset landscape">
+                            <div class="carousel-caption">Prompt: A dramatic mountain sunset with clouds...</div>
+                        </div>
+                    </div>
+                    <button class="carousel-btn next" id="carousel-next">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 18l6-6-6-6"/>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Empowering Section -->
+            <section class="empowering-section" id="empowering-section">
+                <h2 class="section-title gradient-title">Empowering Every Text-to-Video Creator</h2>
+                
+                <div class="tabs-container" id="tabs-container">
+                    <div class="tabs">
+                        <button class="tab active" data-tab="creators" id="tab-creators">Content Creators</button>
+                        <button class="tab" data-tab="marketers" id="tab-marketers">Marketers & Agencies</button>
+                        <button class="tab" data-tab="educators" id="tab-educators">Educators & Trainers</button>
+                        <button class="tab" data-tab="storytellers" id="tab-storytellers">Storytellers & Writers</button>
+                    </div>
+                    
+                    <div class="tab-content active" data-tab-content="creators" id="tab-content-creators">
+                        <div class="tab-card">
+                            <div class="tab-image">
+                                <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=500&h=450&fit=crop" alt="Content Creator">
+                            </div>
+                            <div class="tab-info">
+                                <span class="tab-badge">Content Creators</span>
+                                <h3>Transform ideas into viral content instantly</h3>
+                                <p>Turn your creative concepts into engaging videos without filming. Simply describe your vision and watch it come to life with professional quality and unlimited creative possibilities.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-content" data-tab-content="marketers" id="tab-content-marketers">
+                        <div class="tab-card">
+                            <div class="tab-image">
+                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=450&fit=crop" alt="Marketing">
+                            </div>
+                            <div class="tab-info">
+                                <span class="tab-badge">Marketers & Agencies</span>
+                                <h3>Scale your video production effortlessly</h3>
+                                <p>Create marketing videos, product demos, and social media content at scale. No need for expensive production teams or equipment — just describe what you need.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-content" data-tab-content="educators" id="tab-content-educators">
+                        <div class="tab-card">
+                            <div class="tab-image">
+                                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500&h=450&fit=crop" alt="Education">
+                            </div>
+                            <div class="tab-info">
+                                <span class="tab-badge">Educators & Trainers</span>
+                                <h3>Make learning visual and engaging</h3>
+                                <p>Create educational videos, training materials, and explainer content that keeps your audience engaged. Transform complex topics into visual stories.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-content" data-tab-content="storytellers" id="tab-content-storytellers">
+                        <div class="tab-card">
+                            <div class="tab-image">
+                                <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=500&h=450&fit=crop" alt="Storytelling">
+                            </div>
+                            <div class="tab-info">
+                                <span class="tab-badge">Storytellers & Writers</span>
+                                <h3>Bring your stories to life visually</h3>
+                                <p>Transform your written narratives into cinematic experiences. Create book trailers, story visualizations, and narrative content that captivates viewers.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How to Generate Section -->
+            <section class="howto-section" id="howto-section">
+                <h2 class="section-title gradient-title">How to Generate AI Video from Text</h2>
+                <p class="section-subtitle">Create stunning videos in just 3 simple steps</p>
+                
+                <div class="steps-grid">
+                    <div class="step-card" id="step-1">
+                        <div class="step-number">1</div>
+                        <div class="step-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                            </svg>
+                        </div>
+                        <h3>Write Your Prompt</h3>
+                        <p>Describe the video you want to create. Be as detailed as possible about scenes, characters, and style.</p>
+                    </div>
+                    <div class="step-card" id="step-2">
+                        <div class="step-number">2</div>
+                        <div class="step-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                            </svg>
+                        </div>
+                        <h3>Choose Settings</h3>
+                        <p>Select your preferred AI model, aspect ratio, and video duration to match your needs.</p>
+                    </div>
+                    <div class="step-card" id="step-3">
+                        <div class="step-number">3</div>
+                        <div class="step-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <polygon points="23 7 16 12 23 17 23 7"/>
+                                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                            </svg>
+                        </div>
+                        <h3>Generate & Download</h3>
+                        <p>Click generate and watch as AI transforms your text into a stunning video ready to download and share.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ Section -->
+            <section class="faq-section" id="faq-section">
+                <h2 class="section-title">FAQs</h2>
+                <p class="section-subtitle">Find answers to common questions about our AI text to video generation service.</p>
+                
+                <div class="faq-list" id="faq-list">
+                    <div class="faq-item" id="faq-1">
+                        <button class="faq-question">
+                            <span>What is an AI text to video generator?</span>
+                            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 9l6 6 6-6"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>An AI text to video generator is a tool that uses artificial intelligence to convert written text descriptions into video content. You simply type what you want to see, and the AI creates a video based on your description, including scenes, characters, animations, and visual effects.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item" id="faq-2">
+                        <button class="faq-question">
+                            <span>What is the best text to video AI generator?</span>
+                            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 9l6 6 6-6"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Veo3 AI is considered one of the best text to video AI generators because it offers access to multiple leading AI models including Sora 2, Veo 3, and Seedance — all in one platform. This gives you the flexibility to choose the model that best suits your needs.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item" id="faq-3">
+                        <button class="faq-question">
+                            <span>How does text to video AI generation work?</span>
+                            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 9l6 6 6-6"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Text to video AI works by analyzing your text prompt to understand the scene, objects, actions, and style you're describing. The AI model then generates video frames that match your description, creating smooth motion and realistic visuals frame by frame.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item" id="faq-4">
+                        <button class="faq-question">
+                            <span>What types of videos can I create with text to video?</span>
+                            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 9l6 6 6-6"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>You can create virtually any type of video including animations, cinematic scenes, product demos, social media content, educational videos, music videos, storytelling clips, nature scenes, fantasy worlds, and much more. The only limit is your imagination!</p>
+                        </div>
+                    </div>
+                    <div class="faq-item" id="faq-5">
+                        <button class="faq-question">
+                            <span>Is Veo3 AI's text to video generator free?</span>
+                            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 9l6 6 6-6"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes! Veo3 AI offers a free tier that allows you to generate videos using our text to video tool. You get free credits upon signing up, and can earn additional credits through our community rewards program. Premium plans are available for users who need higher quality and more generation credits.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="cta-section" id="cta-section">
+                <h2 class="cta-title">Create Stunning Videos with Only Text Now!</h2>
+                <button class="btn-cta" id="btn-cta">
+                    <span>Try Text to Video Generator</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </section>
+
+            <!-- Footer -->
+            <footer class="footer" id="footer">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="logo">
+                            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                                <defs>
+                                    <linearGradient id="footerLogoGrad" x1="0" y1="0" x2="32" y2="32">
+                                        <stop offset="0%" stop-color="#7c3aed"/>
+                                        <stop offset="100%" stop-color="#a855f7"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="16" cy="16" r="14" fill="url(#footerLogoGrad)"/>
+                                <path d="M12 10 L23 16 L12 22Z" fill="white"/>
+                            </svg>
+                            <span class="logo-text">Veo3</span>
+                        </div>
+                        <p class="footer-tagline">Transform your ideas into cinematic masterpieces in minutes.</p>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Video Tools</h4>
+                        <a href="#">Text to Video</a>
+                        <a href="#">Image to Video</a>
+                        <a href="#">Reference to Video</a>
+                        <a href="#">Video Effects</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Image Tools</h4>
+                        <a href="#">Text to Image</a>
+                        <a href="#">Image to Image</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>AI Models</h4>
+                        <a href="#">Sora 2</a>
+                        <a href="#">Veo 3.1</a>
+                        <a href="#">Kling 3.0</a>
+                        <a href="#">Hailuo 2.3</a>
+                        <a href="#">Seedance 2.0</a>
+                        <a href="#">Seedance 1.5 Pro</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <a href="#">My Creations</a>
+                        <a href="#">Pricing</a>
+                        <a href="#">Blog</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>CONTACT</h4>
+                        <div class="contact-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <path d="M22 6l-10 7L2 6"/>
+                            </svg>
+                            <span>support@veo3ai.io</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 Veo3 AI. All rights reserved.</p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
